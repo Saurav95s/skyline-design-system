@@ -1,8 +1,8 @@
 # Skyline guidelines — what every prototype follows
 
-Condensed from the Skyline guide frames in Figma (all **Proposed**, last reviewed 26 Nov – 10 Dec 2026):
+Condensed from the Skyline guide frames in Figma (all **Proposed**, last reviewed 26 Nov – 14 Dec 2026):
 - **Foundations branch** `K1XtySvlmf2QlK7jaBM3Ex` — page "Principles & how we work" (Design principles) and page "Foundation guides" (Corner radius, Spacing & layout, Typography, Colour, Shadows & elevation, Icons, Touch targets & accessibility, States, Motion, Gradients, Screen anatomy).
-- **Decisions & Patterns branch** `j37hlkY9qP8lDq4hoNTR1y` — page "Decisions & Patterns" (4 decision guides, 9 patterns incl. Share sheet).
+- **Decisions & Patterns branch** `j37hlkY9qP8lDq4hoNTR1y` — page "Decisions & Patterns" (4 decision guides, 9 patterns incl. Share sheet) and **Tablet and large screens** (`2515:7986`).
 
 When a guide and the library disagree, build what the **library component** does today, and mention the guide's target to the user if it's visible on screen (see "Library vs guide"). When a case isn't covered, decide with the six principles.
 
@@ -19,7 +19,16 @@ When a guide and the library disagree, build what the **library component** does
 ## 2 · Screen anatomy
 Top to bottom: **status bar** (takes the screen colour, never its own fill) → **Mobile Header sm** (Back, title, subtitle; actions are icons of one size; Search last) → **body** (16 side margin, 16 inside cards, 24 between groups; leave room at the end for the island) → **floating action bar / FAB** (floating elevation, full radius) → **Island bottom nav** (3–5 fixed items, floats, island elevation) → **home indicator** (nothing tappable in the bottom safe area or under the Dynamic Island).
 Floating stack order, top to bottom: snackbar → FAB or floating action bar → island. Nothing overlaps.
-Only the 393 × 852 iPhone frame is defined today.
+Phone frame is **393 × 852**. Wider windows follow **Tablet and large screens**.
+
+## 2b · Tablet and large screens
+How a Skyline screen adapts when the window gets wider. Tokens, colour, type, radius and components do **not** change — only margins, panes, navigation, sheets and grids. Status · Proposed · 14 Dec 2026. First used by HighLevel Restaurants.
+- **Size classes** (Android values on both platforms): **compact** under 600 (space/lg · 16, one pane, island bottom) · **medium** 600–839 (space/xl · 24, one pane, island centred) · **expanded** 840+ (space/xl · 24, two panes, vertical island on the leading edge — open decision). Class comes from window width, not device; height under 480 always compact. Forms and long text stop at **640** and sit centred.
+- **List and detail**: from 840, list pane **360** fixed + detail fills the rest, **24** between panes, no divider. Below 840, one pane as on phone. Selected row = accent/subtle, radius/md. Rotation must keep the open record.
+- **Navigation** (open): recommend vertical island from 840; island at bottom (480 wide, centred) below that. 3–5 destinations; belongs to the window, never a pane.
+- **Sheets**: from 600, centred sheet ≤640 with radius/sheet on all corners (no grabber). Context Menu for 2–7 item actions; Dialog stays 311. No sheet on a sheet.
+- **Grids**: cards keep size, columns wrap (stat 2/3/4 · tickets 1/2/3–4); gap space/sm · 8; never sideways scroll. Opening a card uses list-detail or centred sheet.
+- **Split headers/footers**: each pane owns Mobile Header sm + footer; one accent primary per window; nav outside both panes.
 
 ## 3 · Spacing & layout
 - One scale, seven steps: **4 · 8 · 12 · 16 · 24 · 32 · 36**. Nothing in between.

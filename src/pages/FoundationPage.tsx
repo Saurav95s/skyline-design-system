@@ -26,15 +26,42 @@ export function FoundationPage() {
       <p className="docs-lead">{doc.summary}</p>
       <div className="docs-meta">
         <span className="docs-chip">Figma · {doc.figmaNodeId}</span>
-        <span className="docs-chip">Branch · Foundations</span>
+        <span className="docs-chip">
+          Branch · {doc.slug === 'tablet' ? 'Decisions & Patterns' : 'Foundations'}
+        </span>
+        {doc.slug === 'tablet' ? <span className="docs-chip">Status · Proposed</span> : null}
       </div>
 
-      {examples.length > 0 && doc.slug !== 'radius' && (
+      {examples.length > 0 && doc.slug !== 'radius' && doc.slug !== 'tablet' && (
         <section className="docs-section">
           <h2>UI examples</h2>
           <ExampleGallery examples={examples} />
         </section>
       )}
+
+      {doc.tables?.map((table) => (
+        <section className="docs-section" key={table.title}>
+          <h2>{table.title}</h2>
+          <table className="docs-table">
+            <thead>
+              <tr>
+                {table.columns.map((col) => (
+                  <th key={col}>{col}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr key={row.join('|')}>
+                  {row.map((cell, i) => (
+                    <td key={`${table.title}-${i}`}>{i === 0 ? <strong>{cell}</strong> : cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))}
 
       <section className="docs-section">
         <h2>Rules</h2>

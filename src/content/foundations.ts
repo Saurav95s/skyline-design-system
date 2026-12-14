@@ -1,3 +1,9 @@
+export type FoundationTable = {
+  title: string
+  columns: string[]
+  rows: string[][]
+}
+
 export type FoundationDoc = {
   slug: string
   name: string
@@ -5,6 +11,7 @@ export type FoundationDoc = {
   summary: string
   rules: { title: string; body: string }[]
   tokens?: { name: string; value: string; note?: string }[]
+  tables?: FoundationTable[]
 }
 
 export const foundations: FoundationDoc[] = [
@@ -236,7 +243,7 @@ export const foundations: FoundationDoc[] = [
     name: 'Screen anatomy',
     figmaNodeId: '2334:1524',
     summary:
-      'Only the 393 × 852 iPhone frame is defined today. Top to bottom: status bar → Mobile Header sm → body → floating action / FAB → Island bottom nav → home indicator.',
+      'Phone frame is 393 × 852. Top to bottom: status bar → Mobile Header sm → body → floating action / FAB → Island bottom nav → home indicator. Wider windows follow Tablet and large screens.',
     rules: [
       {
         title: 'Floating stack',
@@ -245,6 +252,126 @@ export const foundations: FoundationDoc[] = [
       {
         title: 'Body',
         body: '16 side margin, 16 inside cards, 24 between groups; leave room at the end for the island.',
+      },
+    ],
+  },
+  {
+    slug: 'tablet',
+    name: 'Tablet and large screens',
+    figmaNodeId: '2515:7986',
+    summary:
+      'How a Skyline screen adapts when the window gets wider: margins, panes, navigation, sheets and grids. Tokens, colour, type, radius and components do not change. Six patterns, each shown at actual tablet size. Status · Proposed · Last reviewed 14 Dec 2026.',
+    rules: [
+      {
+        title: 'Size classes and margins',
+        body: 'Three width classes decide the layout: compact under 600 (space/lg · 16, one pane, island at the bottom), medium 600–839 (space/xl · 24, one pane, island centred), expanded 840+ (space/xl · 24, two panes, vertical island on the leading edge — open decision). The class comes from window width, not the device; under 480 tall always uses compact. Only margins, panes and navigation change — row heights, type, radius and the 16 padding inside cards stay the same. Forms and long text stop at 640 and sit centred.',
+      },
+      {
+        title: 'List and detail side by side',
+        body: 'From 840, list stays left (360 fixed) and the open record sits beside it with 24 between panes — no divider, no card around a pane. Choosing another row swaps the detail. Below 840, one pane at a time as on a phone. Rotation must not lose the open record. Rows keep the phone layout; do not add columns because the window is wider. Selected row uses accent/subtle with radius/md.',
+      },
+      {
+        title: 'Navigation on tablet',
+        body: 'Open decision. Recommendation: option B — vertical island on the leading edge from 840; island at the bottom (centred, 480 wide) below that. Slot budget unchanged: 3–5 destinations, up to two actions, one selected. Navigation belongs to the window, never a pane; top-level screens only. Whichever option is chosen applies to every module.',
+      },
+      {
+        title: 'Sheets on a large screen',
+        body: 'From 600, a bottom sheet becomes a centred sheet 640 wide at most (radius/sheet on all corners, no grabber, no drag between heights). Lists and short forms use the centred sheet; 2–7 actions on one item use a Context Menu; one urgent question uses Dialog at 311. Below 600 nothing changes. Still no sheet on a sheet.',
+      },
+      {
+        title: 'Grids that grow',
+        body: 'Cards keep their size; the grid adds columns. Nothing scrolls sideways. Stat cards: 2 / 3 / 4 columns across compact / medium / expanded. Record cards (e.g. kitchen tickets): 1 / 2 / 3–4. Gap stays space/sm · 8. Add a column when a card would pass ~400 wide; drop one under ~240. A grid is one pane — opening a card uses list-detail or the centred sheet, never a second grid.',
+      },
+      {
+        title: 'Header and footer in split view',
+        body: 'Each pane owns its own header and footer; navigation belongs to the window. Both headers are Mobile Header sm with plated actions. No Back on a top-level list; detail gains Back only below 840. One accent primary action per window, not per pane. Selection, search and filters stay in the pane they started in.',
+      },
+    ],
+    tokens: [
+      { name: 'breakpoint/compact', value: '< 600', note: 'Phone; island bottom; 16 margins' },
+      { name: 'breakpoint/medium', value: '600–839', note: 'Tablet portrait; 24 margins' },
+      { name: 'breakpoint/expanded', value: '≥ 840', note: 'Two panes; vertical island (proposed)' },
+      { name: 'breakpoint/compact-height', value: '< 480', note: 'Always compact layout' },
+      { name: 'layout/list-pane', value: '360', note: 'Fixed list width in split view' },
+      { name: 'layout/reading-width', value: '640', note: 'Forms & long text max; centred sheet' },
+      { name: 'layout/pane-gap', value: '24', note: 'Between panes / nav and content' },
+      { name: 'layout/vertical-island', value: '78', note: 'Leading-edge island width (proposed)' },
+    ],
+    tables: [
+      {
+        title: 'Size classes',
+        columns: ['Class', 'Window width', 'Side margin', 'Panes', 'Navigation'],
+        rows: [
+          ['Compact', 'Under 600', 'space/lg · 16', '1', 'Island at the bottom'],
+          ['Medium', '600 to 839', 'space/xl · 24', '1', 'Island at the bottom, centred'],
+          ['Expanded', '840 and up', 'space/xl · 24', '2', 'Vertical island (proposed)'],
+        ],
+      },
+      {
+        title: 'What the platforms do',
+        columns: ['Topic', 'iPadOS', 'Android', 'Skyline proposal'],
+        rows: [
+          [
+            'Size classes',
+            'Compact and regular widths',
+            'Compact <600, medium 600–839, expanded ≥840',
+            'Use the Android values on both platforms',
+          ],
+          [
+            'List and detail',
+            'Split view; columns collapse when narrow',
+            'Expanded shows both; medium/compact one at a time',
+            'Two panes from 840; one below that',
+          ],
+          [
+            'Navigation',
+            'Tab bar near the top; can convert to sidebar',
+            'Bar when compact; rail on the leading edge otherwise',
+            'Island bottom to 839; vertical island from 840 (open)',
+          ],
+          [
+            'Sheets',
+            'Prefer page or form sheets; avoid popovers in compact',
+            '—',
+            'Centred sheet, 640 wide at most, from 600',
+          ],
+        ],
+      },
+      {
+        title: 'Open decisions',
+        columns: ['Decision', 'Proposed here', 'Still needed'],
+        rows: [
+          [
+            'Tablet navigation',
+            'Option B (vertical island) from 840; island bottom below that',
+            'Agreement from Skyline owners — changes every module',
+          ],
+          [
+            'Vertical island',
+            'Bottom Navigation Bar, Style=Vertical island (78 wide)',
+            'Publish the library once option B is agreed',
+          ],
+          [
+            'Breakpoints',
+            '600 and 840 width, 480 height (Android size classes)',
+            'Tokens in Figma and code; check iPad split-screen',
+          ],
+          [
+            'Sheet on wide windows',
+            'BottomSheetv2 Detent=Centred: 640, radius/sheet all corners',
+            'Confirm against keeping it on the bottom edge',
+          ],
+          [
+            'Reading width',
+            'Forms and long text stop at 640',
+            'Confirm the value and add a token',
+          ],
+          [
+            'Selected row',
+            'List Item State=Selected (accent/subtle, radius/md)',
+            'Publish the library',
+          ],
+        ],
       },
     ],
   },

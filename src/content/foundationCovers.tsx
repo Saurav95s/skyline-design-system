@@ -417,6 +417,31 @@ const covers: Record<string, (p: CoverProps) => ReactNode> = {
       </Cap>
     </Frame>
   ),
+
+  tablet: ({ title }) => (
+    <Frame title={title}>
+      {/* Tablet landscape — list + detail + vertical island */}
+      <rect x="28" y="28" width="144" height="84" rx="6" fill={paper} stroke={ink} strokeWidth="1.25" />
+      {/* Vertical island */}
+      <rect x="34" y="40" width="10" height="60" rx="5" fill={canvas} stroke={soft} strokeWidth="1" />
+      <circle cx="39" cy="52" r="2" fill={accent} />
+      <circle cx="39" cy="64" r="2" fill={mute} opacity="0.45" />
+      <circle cx="39" cy="76" r="2" fill={mute} opacity="0.45" />
+      {/* List pane */}
+      <rect x="50" y="36" width="40" height="68" fill={canvas} />
+      <rect x="54" y="42" width="32" height="6" fill={paper} />
+      <rect x="54" y="52" width="32" height="8" rx="2" fill={accent} opacity="0.2" />
+      <rect x="54" y="64" width="32" height="6" fill={paper} />
+      <rect x="54" y="74" width="32" height="6" fill={paper} />
+      {/* Detail pane */}
+      <rect x="96" y="36" width="68" height="68" fill={faint} opacity="0.35" />
+      <rect x="102" y="42" width="40" height="6" fill={paper} />
+      <rect x="102" y="54" width="56" height="28" rx="3" fill={paper} />
+      <Cap x="100" y="128" anchor="middle">
+        list + detail
+      </Cap>
+    </Frame>
+  ),
 }
 
 export function FoundationCover({ slug, name }: { slug: string; name: string }) {

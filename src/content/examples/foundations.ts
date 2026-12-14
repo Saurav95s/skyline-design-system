@@ -483,4 +483,120 @@ export const foundationExamples: Record<string, ExampleBlock[]> = {
         </section>`,
     }),
   ],
+
+  tablet: [
+    {
+      title: 'Size classes and margins',
+      caption: 'Compact · medium · expanded — margins tinted',
+      plain: true,
+      html: `
+        <div class="tablet-demo">
+          <div class="tablet-demo__class">
+            <div class="tablet-demo__frame tablet-demo__frame--compact">
+              <div class="tablet-demo__margin"></div>
+              <div class="tablet-demo__pane">
+                <div class="tablet-demo__bar"></div>
+                <div class="tablet-demo__rows"><i></i><i></i><i></i></div>
+                <div class="tablet-demo__island tablet-demo__island--bottom"></div>
+              </div>
+              <div class="tablet-demo__margin"></div>
+            </div>
+            <span><strong>Compact</strong> &lt;600 · 16 margins · 1 pane</span>
+          </div>
+          <div class="tablet-demo__class">
+            <div class="tablet-demo__frame tablet-demo__frame--medium">
+              <div class="tablet-demo__margin"></div>
+              <div class="tablet-demo__pane">
+                <div class="tablet-demo__bar"></div>
+                <div class="tablet-demo__rows"><i></i><i></i><i></i><i></i></div>
+                <div class="tablet-demo__island tablet-demo__island--bottom tablet-demo__island--centred"></div>
+              </div>
+              <div class="tablet-demo__margin"></div>
+            </div>
+            <span><strong>Medium</strong> 600–839 · 24 margins · 1 pane</span>
+          </div>
+          <div class="tablet-demo__class">
+            <div class="tablet-demo__frame tablet-demo__frame--expanded">
+              <div class="tablet-demo__rail"></div>
+              <div class="tablet-demo__margin"></div>
+              <div class="tablet-demo__pane tablet-demo__pane--list">
+                <div class="tablet-demo__bar"></div>
+                <div class="tablet-demo__rows"><i class="is-selected"></i><i></i><i></i></div>
+              </div>
+              <div class="tablet-demo__gap"></div>
+              <div class="tablet-demo__pane tablet-demo__pane--detail">
+                <div class="tablet-demo__bar"></div>
+                <div class="tablet-demo__detail"></div>
+              </div>
+              <div class="tablet-demo__margin"></div>
+            </div>
+            <span><strong>Expanded</strong> ≥840 · 24 · 2 panes · vertical island</span>
+          </div>
+        </div>`,
+    },
+    {
+      title: 'List and detail side by side',
+      caption: 'List pane 360 fixed · detail fills the rest · 24 between',
+      plain: true,
+      html: `
+        <div class="tablet-demo tablet-demo--single">
+          <div class="tablet-demo__frame tablet-demo__frame--split">
+            <div class="tablet-demo__rail" title="Vertical island"></div>
+            <div class="tablet-demo__margin"></div>
+            <div class="tablet-demo__pane tablet-demo__pane--list">
+              <div class="tablet-demo__bar"><span>Tables</span></div>
+              <div class="tablet-demo__rows">
+                <i></i><i class="is-selected"></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="tablet-demo__gap"></div>
+            <div class="tablet-demo__pane tablet-demo__pane--detail">
+              <div class="tablet-demo__bar"><span>Table 4</span></div>
+              <div class="tablet-demo__detail">
+                <b></b><b></b><b class="wide"></b>
+              </div>
+              <div class="tablet-demo__footer"><em></em></div>
+            </div>
+            <div class="tablet-demo__margin"></div>
+          </div>
+        </div>`,
+    },
+    {
+      title: 'Sheets on a large screen',
+      caption: 'From 600 · centred sheet, 640 wide at most',
+      plain: true,
+      html: `
+        <div class="tablet-demo tablet-demo--single">
+          <div class="tablet-demo__frame tablet-demo__frame--sheet">
+            <div class="tablet-demo__scrim">
+              <div class="tablet-demo__sheet">
+                <div class="tablet-demo__bar"><span>Move table 4</span></div>
+                <div class="tablet-demo__rows"><i></i><i></i><i></i></div>
+                <div class="tablet-demo__footer"><em></em></div>
+              </div>
+            </div>
+          </div>
+        </div>`,
+    },
+    {
+      title: 'Grids that grow',
+      caption: 'Cards keep size · columns wrap · never sideways scroll',
+      plain: true,
+      html: `
+        <div class="tablet-demo tablet-demo--grids">
+          <div class="tablet-demo__grid-sample">
+            <div class="tablet-demo__grid tablet-demo__grid--2"><i></i><i></i><i></i><i></i></div>
+            <span>Compact · 2 cols</span>
+          </div>
+          <div class="tablet-demo__grid-sample">
+            <div class="tablet-demo__grid tablet-demo__grid--3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span>Medium · 3 cols</span>
+          </div>
+          <div class="tablet-demo__grid-sample">
+            <div class="tablet-demo__grid tablet-demo__grid--4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span>Expanded · 4 cols</span>
+          </div>
+        </div>`,
+    },
+  ],
 }

@@ -8,7 +8,7 @@ export function FoundationsIndexPage() {
       <h1 className="docs-h1">Foundations</h1>
       <p className="docs-lead">
         Design language for Skyline — colour, typography, spacing, radius, elevation, icons, motion,
-        and screen anatomy.
+        screen anatomy, and tablet layouts.
       </p>
 
       <Link className="docs-card token-ref-card" to="/foundations/colour-tokens">
