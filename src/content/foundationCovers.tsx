@@ -42,8 +42,8 @@ function Cap({
   children,
   anchor = 'start',
 }: {
-  x: number
-  y: number
+  x: number | string
+  y: number | string
   children: string
   anchor?: 'start' | 'middle' | 'end'
 }) {
