@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" data-theme="highrise-light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline HTML kit — component catalogue</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="skyline.css">
+<style>
+  .cat-bar { position: sticky; top: 0; z-index: 50; width: 100%; display: flex; gap: 8px; justify-content: center; padding: 8px; }
+  .cat-bar select { font: 500 13px/18px var(--font-sans); padding: 6px 8px; border-radius: 8px; }
+  .cat { width: 393px; flex: none; display: flex; flex-direction: column; gap: 16px; padding: 24px 16px; background: var(--surface-canvas); border-radius: 24px; }
+  .cat h2 { font: 600 20px/30px var(--font-display); color: var(--content-default); margin: 0; }
+  .cat h3 { font: 500 12px/17px var(--font-sans); color: var(--content-subtle); margin: 8px 0 0; text-transform: uppercase; letter-spacing: .04em; }
+</style>
+</head>
+<body class="sk-stage sk-root">
+<div class="cat-bar">
+  <select onchange="Skyline.setTheme(this.value)">
+    <option value="highrise-light">HighRise Light</option><option value="highrise-dark">HighRise Dark</option>
+    <option value="leadconnector-light">LeadConnector Light</option><option value="leadconnector-dark">LeadConnector Dark</option>
+  </select>
+</div>
+
+<!-- ═════ Column 1: actions & inputs ═════ -->
+<section class="cat">
+  <h2>Actions</h2>
+  <h3>Button · md (48) default</h3>
+  <div class="row wrap gap-8">
+    <button class="sk-btn">Primary</button>
+    <button class="sk-btn sk-btn--secondary">Secondary</button>
+    <button class="sk-btn sk-btn--tertiary">Tertiary</button>
+    <button class="sk-btn sk-btn--ghost">Ghost</button>
+    <button class="sk-btn sk-btn--link">Link</button>
+  </div>
+  <h3>Sizes · lg 56 · md 48 · sm 32 · xs 32</h3>
+  <div class="row wrap gap-8 start">
+    <button class="sk-btn sk-btn--lg"><i data-icon="plus"></i>Large</button>
+    <button class="sk-btn"><i data-icon="plus"></i>Medium</button>
+    <button class="sk-btn sk-btn--sm">Small</button>
+    <button class="sk-btn sk-btn--xs">X-small</button>
+  </div>
+  <h3>Intent · disabled · block</h3>
+  <div class="row wrap gap-8">
+    <button class="sk-btn" data-intent="danger"><i data-icon="trash-01"></i>Delete</button>
+    <button class="sk-btn sk-btn--secondary" data-intent="neutral">Cancel</button>
+    <button class="sk-btn" disabled>Disabled</button>
+  </div>
+  <button class="sk-btn sk-btn--block">Save contact</button>
+  <h3>Icon Button · sm 32 · md 48 · lg 56</h3>
+  <div class="row gap-8">
+    <button class="sk-icon-btn sk-icon-btn--sm"><i data-icon="plus"></i></button>
+    <button class="sk-icon-btn"><i data-icon="plus"></i></button>
+    <button class="sk-icon-btn sk-icon-btn--lg sk-icon-btn--round"><i data-icon="stars-02"></i></button>
+    <button class="sk-icon-btn sk-icon-btn--secondary"><i data-icon="edit-02"></i></button>
+    <button class="sk-icon-btn sk-icon-btn--ghost sk-icon-btn--sm"><i data-icon="refresh-cw-01"></i></button>
+  </div>
+
+  <h2>Inputs</h2>
+  <label class="sk-field">
+    <span class="sk-field__label">Full name<span class="req">*</span></span>
+    <span class="sk-input"><input placeholder="Enter full name"></span>
+    <span class="sk-field__hint">As it appears on the invoice</span>
+  </label>
+  <label class="sk-field">
+    <span class="sk-field__label">Email</span>
+    <span class="sk-input is-focused"><i data-icon="mail-01" data-size="20"></i><input value="ada@byron.co"></span>
+  </label>
+  <label class="sk-field is-error">
+    <span class="sk-field__label">Phone</span>
+    <span class="sk-input"><input value="+1 555"></span>
+    <span class="sk-field__hint">Enter a valid value</span>
+  </label>
+  <div class="sk-field">
+    <span class="sk-field__label">City</span>
+    <button class="sk-input sk-input--select"><span class="value placeholder">Choose city</span><i data-icon="chevron-down" data-size="20"></i></button>
+  </div>
+  <span class="sk-input sk-input--search"><i data-icon="search-lg" data-size="20"></i><input placeholder="Search contacts"></span>
+
+  <h2>Selection</h2>
+  <div class="row wrap gap-16">
+    <label class="sk-check"><input type="checkbox" class="sk-checkbox" checked>Checked</label>
+    <label class="sk-check"><input type="checkbox" class="sk-checkbox">Off</label>
+    <label class="sk-check"><input type="radio" name="r" class="sk-radio" checked>Radio</label>
+    <label class="sk-check"><input type="radio" name="r" class="sk-radio">Radio</label>
+  </div>
+  <div class="row gap-16">
+    <input type="checkbox" class="sk-switch" checked>
+    <input type="checkbox" class="sk-switch">
+    <input type="checkbox" class="sk-switch sk-switch--md" checked>
+    <input type="checkbox" class="sk-switch" data-intent="success" checked>
+  </div>
+  <h3>Content Switcher (always md)</h3>
+  <div class="sk-switcher" role="tablist">
+    <button class="sk-switcher__item" aria-selected="true">Day</button>
+    <button class="sk-switcher__item" aria-selected="false">Week</button>
+    <button class="sk-switcher__item" aria-selected="false">Month</button>
+  </div>
+  <h3>Tabs</h3>
+  <div class="sk-tabs" role="tablist">
+    <button class="sk-tab" aria-selected="true">All</button>
+    <button class="sk-tab" aria-selected="false">Open</button>
+    <button class="sk-tab" aria-selected="false">Won</button>
+    <button class="sk-tab" aria-selected="false">Lost</button>
+  </div>
+  <h3>Filter chips (Tag as toggle)</h3>
+  <div class="row wrap gap-8">
+    <button class="sk-tag sk-tag--lg sk-tag--outlined sk-tag--rounded" data-intent="neutral" aria-pressed="true">Unread</button>
+    <button class="sk-tag sk-tag--lg sk-tag--outlined sk-tag--rounded" data-intent="neutral" aria-pressed="false">Assigned to me</button>
+    <button class="sk-tag sk-tag--lg sk-tag--outlined sk-tag--rounded" data-intent="neutral" aria-pressed="false">Starred</button>
+  </div>
+</section>
+
+<!-- ═════ Column 2: display ═════ -->
+<section class="cat">
+  <h2>Display</h2>
+  <h3>Tag · xs · sm · md · lg</h3>
+  <div class="row wrap gap-8">
+    <span class="sk-tag sk-tag--xs">New</span>
+    <span class="sk-tag sk-tag--sm" data-intent="success">Paid</span>
+    <span class="sk-tag" data-intent="warning">Due soon</span>
+    <span class="sk-tag sk-tag--lg" data-intent="danger"><i data-icon="alert-circle"></i>Overdue</span>
+    <span class="sk-tag sk-tag--outlined" data-intent="info">Draft</span>
+    <span class="sk-tag sk-tag--solid sk-tag--rounded" data-intent="accent">Pro</span>
+    <span class="sk-tag" data-hue="violet">Wedding</span>
+  </div>
+  <h3>Badge</h3>
+  <div class="row gap-16"><span class="sk-badge">3</span><span class="sk-badge">12</span><span class="sk-badge sk-badge--dot"></span></div>
+  <h3>Avatar · xs 24 · sm 32 · md 40 · lg 48 · xl 56</h3>
+  <div class="row gap-8">
+    <span class="sk-avatar sk-avatar--xs">AB</span>
+    <span class="sk-avatar sk-avatar--sm">AB</span>
+    <span class="sk-avatar">AB</span>
+    <span class="sk-avatar sk-avatar--lg">AB<span class="sk-avatar__status"></span></span>
+    <span class="sk-avatar sk-avatar--xl" data-hue="teal">MK</span>
+    <span class="sk-avatar sk-avatar--lg sk-avatar--rounded"><i data-icon="building-02" data-size="20"></i></span>
+  </div>
+  <h3>Featured Icon · sm 32 · md 36 · lg 40</h3>
+  <div class="row gap-8">
+    <span class="sk-ficon sk-ficon--sm"><i data-icon="users-01"></i></span>
+    <span class="sk-ficon sk-ficon--md" data-intent="success"><i data-icon="currency-dollar"></i></span>
+    <span class="sk-ficon"><i data-icon="calendar"></i></span>
+    <span class="sk-ficon sk-ficon--circle" data-intent="warning"><i data-icon="alert-triangle"></i></span>
+    <span class="sk-ficon sk-ficon--outline" data-intent="danger"><i data-icon="phone-x"></i></span>
+  </div>
+
+  <h3>List Section · grouped</h3>
+  <div class="sk-list-section">
+    <a class="sk-list-item sk-list-item--lg" href="#">
+      <span class="sk-list-item__leading"><span class="sk-avatar sk-avatar--lg">AB</span></span>
+      <span class="sk-list-item__text"><span class="sk-list-item__title">Ada Byron</span><span class="sk-list-item__subtitle">Lead · 2h ago</span></span>
+      <span class="sk-list-item__trailing"><i data-icon="chevron-right"></i></span>
+    </a>
+    <div class="sk-list-item">
+      <span class="sk-list-item__leading"><span class="sk-ficon"><i data-icon="bell-01"></i></span></span>
+      <span class="sk-list-item__text"><span class="sk-list-item__title">Push notifications</span></span>
+      <span class="sk-list-item__trailing"><input type="checkbox" class="sk-switch" checked></span>
+    </div>
+    <a class="sk-list-item" href="#">
+      <span class="sk-list-item__leading"><i data-icon="globe-01"></i></span>
+      <span class="sk-list-item__text"><span class="sk-list-item__title">Language</span></span>
+      <span class="sk-list-item__trailing"><span class="sk-list-item__value">English</span><i data-icon="chevron-right"></i></span>
+    </a>
+  </div>
+  <h3>List Section · segmented</h3>
+  <div class="sk-list-section sk-list-section--segmented">
+    <a class="sk-list-item" href="#"><span class="sk-list-item__text"><span class="sk-list-item__title">Profile</span><span class="sk-list-item__subtitle">Name, photo, role</span></span><span class="sk-list-item__trailing"><i data-icon="chevron-right"></i></span></a>
+    <a class="sk-list-item" href="#"><span class="sk-list-item__text"><span class="sk-list-item__title">Security</span><span class="sk-list-item__subtitle">Password, 2FA</span></span><span class="sk-list-item__trailing"><i data-icon="chevron-right"></i></span></a>
+  </div>
+
+  <h3>Card · Stat card</h3>
+  <div class="sk-card"><div class="sk-card__title">Card title</div><div class="sk-card__body">Cards group related content on a surface over the canvas.</div></div>
+  <div class="sk-grid-2">
+    <div class="sk-stat"><span class="row between"><span class="sk-stat__label">Revenue</span><span class="sk-ficon sk-ficon--sm" data-intent="success"><i data-icon="currency-dollar"></i></span></span><span class="sk-stat__value">$12.4k</span><span class="sk-stat__delta">+8% vs last week</span></div>
+    <div class="sk-stat"><span class="row between"><span class="sk-stat__label">New leads</span><span class="sk-ficon sk-ficon--sm"><i data-icon="users-plus"></i></span></span><span class="sk-stat__value">38</span><span class="sk-stat__delta">+5 today</span></div>
+  </div>
+  <div class="sk-card sk-gradient"><div class="tc-t2xl-semibold">Ask AI</div><div class="t-bodySm">Brand-following gradient (Gradient/Accent)</div></div>
+</section>
+
+<!-- ═════ Column 3: feedback & overlays ═════ -->
+<section class="cat">
+  <h2>Feedback</h2>
+  <div class="sk-alert" data-intent="danger">
+    <i data-icon="info-circle"></i>
+    <div class="sk-alert__content">
+      <div class="sk-alert__heading">Payment failed</div>
+      <div class="sk-alert__desc">Update your card to keep your plan active.</div>
+      <div class="sk-alert__actions"><button class="sk-btn sk-btn--link">Dismiss</button><button class="sk-btn sk-btn--link">Update card</button></div>
+    </div>
+    <i data-icon="x-close" data-size="20" class="sk-alert__close"></i>
+  </div>
+  <div class="sk-alert sk-alert--inline" data-intent="info"><i data-icon="info-circle"></i><div class="sk-alert__content"><div class="sk-alert__heading">Syncing contacts</div><div class="sk-alert__desc">This can take a few minutes.</div></div></div>
+  <div class="sk-snackbar" data-intent="success"><i data-icon="check-circle"></i><div class="sk-snackbar__text"><div class="sk-snackbar__title">Contact saved</div></div><button class="sk-snackbar__link">Undo</button><i data-icon="x-close" data-size="16" class="sk-snackbar__close"></i></div>
+  <div class="sk-snackbar sk-snackbar--desc" data-intent="danger"><i data-icon="alert-circle"></i><div class="sk-snackbar__text"><div class="sk-snackbar__title">Couldn’t send message</div><div class="sk-snackbar__desc">Check your connection and try again.</div></div><button class="sk-snackbar__link">Retry</button></div>
+  <span class="sk-tooltip">Tooltips use the inverse surface.</span>
+  <div class="sk-progress"><span style="width:62%"></span></div>
+  <div class="row gap-12"><div class="sk-skeleton sk-skeleton--circle" style="width:48px;height:48px"></div><div class="col gap-8 grow"><div class="sk-skeleton" style="height:14px;width:70%"></div><div class="sk-skeleton" style="height:12px;width:40%"></div></div></div>
+  <div class="sk-menu">
+    <button class="sk-menu__item"><i data-icon="edit-02"></i>Edit</button>
+    <button class="sk-menu__item"><i data-icon="copy-01"></i>Duplicate</button>
+    <button class="sk-menu__item"><i data-icon="share-07"></i>Share</button>
+    <div class="sk-menu__sep"></div>
+    <button class="sk-menu__item sk-menu__item--danger"><i data-icon="trash-01"></i>Delete</button>
+  </div>
+  <div class="sk-empty">
+    <span class="sk-ficon sk-ficon--md sk-ficon--circle"><i data-icon="users-01"></i></span>
+    <div class="sk-empty__content"><div class="sk-empty__title">No contacts yet</div><div class="sk-empty__desc">Import a CSV or add your first contact.</div></div>
+    <div class="sk-empty__actions"><button class="sk-btn sk-btn--secondary sk-btn--sm">Import CSV</button><button class="sk-btn sk-btn--sm">Add contact</button></div>
+  </div>
+  <div class="sk-divider--text sk-divider">or</div>
+  <h3>Bottom nav · Flat (legacy, not for new work)</h3>
+  <nav class="sk-bottom-nav" style="border-radius:12px">
+    <button class="sk-bottom-nav__item" aria-current="page"><span class="sk-bottom-nav__plate"><i data-icon="home-line"></i></span><span>Home</span></button>
+    <button class="sk-bottom-nav__item"><span class="sk-bottom-nav__plate"><i data-icon="message-chat-circle"></i></span><span>Chats</span></button>
+    <button class="sk-bottom-nav__item"><span class="sk-bottom-nav__plate"><i data-icon="calendar"></i></span><span>Calendar</span></button>
+    <button class="sk-bottom-nav__item"><span class="sk-bottom-nav__plate"><i data-icon="dots-grid"></i></span><span>Apps</span></button>
+  </nav>
+  <h3>Dialog · Actions = Two</h3>
+  <div class="sk-dialog" data-intent="danger">
+    <div class="sk-dialog__content"><div class="sk-dialog__title">Delete Ada Byron?</div><div class="sk-dialog__desc">Her 24 conversations and notes will be deleted too. This can’t be undone.</div></div>
+    <div class="sk-dialog__actions"><button class="sk-btn sk-btn--secondary" data-intent="neutral">Cancel</button><button class="sk-btn">Delete</button></div>
+  </div>
+  <h3>Bottom sheet (static preview)</h3>
+  <div class="sk-sheet sk-sheet--static" style="width:361px">
+    <div class="sk-sheet__grabber"></div>
+    <div class="sk-sheet__header">
+      <button class="sk-sheet__hbtn" aria-label="Close"><i data-icon="x-close"></i></button>
+      <div class="sk-sheet__title-block"><div class="sk-sheet__title">Assign to</div><div class="sk-sheet__subtitle">12 team members</div></div>
+      <button class="sk-sheet__hbtn sk-sheet__hbtn--placeholder"></button>
+    </div>
+    <div class="sk-sheet__body">
+      <label class="sk-list-item"><span class="sk-list-item__leading"><span class="sk-avatar sk-avatar--lg">MK</span></span><span class="sk-list-item__text"><span class="sk-list-item__title">Maya Kim</span><span class="sk-list-item__subtitle">Sales</span></span><span class="sk-list-item__trailing"><input type="radio" name="a" class="sk-radio" checked></span></label>
+      <label class="sk-list-item"><span class="sk-list-item__leading"><span class="sk-avatar sk-avatar--lg">JO</span></span><span class="sk-list-item__text"><span class="sk-list-item__title">Jon Ortiz</span><span class="sk-list-item__subtitle">Support</span></span><span class="sk-list-item__trailing"><input type="radio" name="a" class="sk-radio"></span></label>
+    </div>
+    <div class="sk-sheet__footer"><button class="sk-btn sk-btn--block">Assign</button></div>
+  </div>
+</section>
+
+<!-- ═════ Column 4: navigation + a full screen ═════ -->
+<div class="sk-screen" id="demo">
+  <span class="sk-screen__label">Module screen · header sm · island nav (guide default)</span>
+  <div class="sk-statusbar"></div>
+  <header class="sk-header">
+    <div class="sk-header__leading"><button class="sk-action" aria-label="Back to Home"><i data-icon="arrow-left"></i></button></div>
+    <div class="sk-header__title"><h1>Contacts (1,204)</h1><p>All contacts</p></div>
+    <div class="sk-header__actions">
+      <button class="sk-action" aria-label="Add contact"><i data-icon="plus"></i></button>
+      <button class="sk-action" aria-label="Search"><i data-icon="search-lg"></i></button>
+    </div>
+  </header>
+  <main class="sk-body sk-body--island">
+    <div class="sk-switcher sk-switcher--block" role="tablist">
+      <button class="sk-switcher__item" aria-selected="true">All</button>
+      <button class="sk-switcher__item" aria-selected="false">Leads</button>
+      <button class="sk-switcher__item" aria-selected="false">Customers</button>
+    </div>
+    <section class="sk-group">
+      <h2 class="sk-group__title">Recent</h2>
+      <div class="sk-list-section">
+        <a class="sk-list-item" href="#" data-sheet-open="#assign"><span class="sk-list-item__leading"><span class="sk-avatar sk-avatar--lg" data-hue="blue">AB</span></span><span class="sk-list-item__text"><span class="sk-list-item__title">Ada Byron</span><span class="sk-list-item__subtitle">Lead · 2h ago</span></span><span class="sk-list-item__trailing"><span class="sk-tag sk-tag--sm" data-intent="success">Hot</span><i data-icon="chevron-right"></i></span></a>
+        <a class="sk-list-item" href="#"><span class="sk-list-item__leading"><span class="sk-avatar sk-avatar--lg" data-hue="violet">GH</span></span><span class="sk-list-item__text"><span class="sk-list-item__title">Grace Hopper</span><span class="sk-list-item__subtitle">Customer · Yesterday</span></span><span class="sk-list-item__trailing"><i data-icon="chevron-right"></i></span></a>
+        <a class="sk-list-item" href="#"><span class="sk-list-item__leading"><span class="sk-avatar sk-avatar--lg" data-hue="orange">AT</span></span><span class="sk-list-item__text"><span class="sk-list-item__title">Alan Turing</span><span class="sk-list-item__subtitle">Lead · 3 days ago</span></span><span class="sk-list-item__trailing"><i data-icon="chevron-right"></i></span></a>
+      </div>
+    </section>
+    <button class="sk-btn sk-btn--secondary sk-btn--block" data-toast="Contact saved" data-toast-link="Undo">Show a snackbar</button>
+  </main>
+  <nav class="sk-island-nav">
+    <div class="sk-island-nav__bar">
+      <button class="sk-island-nav__item"><i data-icon="home-line"></i><span>Home</span></button>
+      <button class="sk-island-nav__item"><i data-icon="message-chat-circle"></i><span>Conversations</span></button>
+      <button class="sk-island-nav__item" aria-current="page"><i data-icon="users-01"></i><span>Contacts</span></button>
+      <button class="sk-island-nav__item"><i data-icon="calendar"></i><span>Calendar</span></button>
+      <button class="sk-island-nav__item"><i data-icon="dots-grid"></i><span>More</span></button>
+    </div>
+  </nav>
+  <div class="sk-sheet" id="assign">
+    <div class="sk-sheet__grabber"></div>
+    <div class="sk-sheet__header">
+      <button class="sk-sheet__hbtn" data-sheet-close aria-label="Close"><i data-icon="x-close"></i></button>
+      <div class="sk-sheet__title-block"><div class="sk-sheet__title">Ada Byron</div><div class="sk-sheet__subtitle">Lead</div></div>
+      <button class="sk-sheet__hbtn sk-sheet__hbtn--placeholder"></button>
+    </div>
+    <div class="sk-sheet__body">
+      <div class="sk-list-section sk-list-section--segmented">
+        <a class="sk-list-item" href="#"><span class="sk-list-item__leading"><i data-icon="phone"></i></span><span class="sk-list-item__text"><span class="sk-list-item__title">Call</span></span></a>
+        <a class="sk-list-item" href="#"><span class="sk-list-item__leading"><i data-icon="message-chat-circle"></i></span><span class="sk-list-item__text"><span class="sk-list-item__title">Message</span></span></a>
+      </div>
+    </div>
+    <div class="sk-sheet__footer"><button class="sk-btn sk-btn--block" data-sheet-close>Open contact</button></div>
+    <div class="sk-home-indicator"></div>
+  </div>
+</div>
+
+<div class="sk-screen">
+  <span class="sk-screen__label">Settings · grouped sections · Sign out last</span>
+  <div class="sk-statusbar"></div>
+  <header class="sk-header">
+    <div class="sk-header__leading"><button class="sk-action" aria-label="Back"><i data-icon="arrow-left"></i></button></div>
+    <div class="sk-header__title"><h1>Settings</h1><p>Acme Salon</p></div>
+    <div class="sk-header__actions"><button class="sk-action"><i data-icon="dots-vertical"></i></button></div>
+  </header>
+  <main class="sk-body sk-body--island">
+    <div class="sk-list-section">
+      <div class="sk-list-item"><span class="sk-list-item__leading"><span class="sk-ficon"><i data-icon="bell-01"></i></span></span><span class="sk-list-item__text"><span class="sk-list-item__title">Notifications</span><span class="sk-list-item__subtitle">Push, email, SMS</span></span><span class="sk-list-item__trailing"><input type="checkbox" class="sk-switch" checked></span></div>
+      <a class="sk-list-item" href="#"><span class="sk-list-item__leading"><span class="sk-ficon" data-intent="success"><i data-icon="lock-01"></i></span></span><span class="sk-list-item__text"><span class="sk-list-item__title">Security</span></span><span class="sk-list-item__trailing"><i data-icon="chevron-right"></i></span></a>
+      <a class="sk-list-item" href="#"><span class="sk-list-item__leading"><span class="sk-ficon" data-intent="warning"><i data-icon="credit-card-01"></i></span></span><span class="sk-list-item__text"><span class="sk-list-item__title">Billing</span></span><span class="sk-list-item__trailing"><span class="sk-list-item__value">Pro</span><i data-icon="chevron-right"></i></span></a>
+    </div>
+    <button class="sk-btn sk-btn--block sk-btn--secondary" data-intent="danger"><i data-icon="log-out-01"></i>Log out</button>
+  </main>
+  <nav class="sk-island-nav">
+    <div class="sk-island-nav__bar">
+      <button class="sk-island-nav__item" aria-current="page"><i data-icon="home-line"></i><span>Home</span></button>
+      <button class="sk-island-nav__item"><i data-icon="message-chat-circle"></i><span>Conversations</span></button>
+      <button class="sk-island-nav__item"><i data-icon="search-lg"></i><span>Search</span></button>
+      <button class="sk-island-nav__item"><i data-icon="calendar"></i><span>Calendar</span></button>
+    </div>
+    <button class="sk-island-nav__action sk-island-nav__action--accent" aria-label="Ask AI"><i data-icon="stars-02"></i></button>
+  </nav>
+</div>
+
+
+<div class="sk-screen" id="share-demo">
+  <span class="sk-screen__label">Share sheet · payment link to a contact</span>
+  <div class="sk-statusbar"></div>
+  <header class="sk-header">
+    <div class="sk-header__leading"><button class="sk-action" aria-label="Back"><i data-icon="arrow-left"></i></button></div>
+    <div class="sk-header__title"><h1>Invoice #1042</h1><p>Jordan Lee · $240.00</p></div>
+    <div class="sk-header__actions"><button class="sk-action" aria-label="Share" data-sheet-open="#share-sheet"><i data-icon="share-07"></i></button></div>
+  </header>
+  <main class="sk-body">
+    <div class="sk-card"><div class="sk-stat__label">Amount due</div><div class="sk-stat__value">$240.00</div><div class="sk-card__body">Due 18 Dec 2026</div></div>
+  </main>
+  <div class="sk-scrim is-open"></div>
+  <div class="sk-sheet is-open" id="share-sheet">
+    <div class="sk-sheet__grabber"></div>
+    <div class="sk-sheet__header">
+      <button class="sk-sheet__hbtn" data-sheet-close aria-label="Close"><i data-icon="x-close"></i></button>
+      <div class="sk-sheet__title-block"><div class="sk-sheet__title">Share payment link</div><div class="sk-sheet__subtitle">Jordan Lee · $240.00</div></div>
+      <button class="sk-sheet__hbtn sk-sheet__hbtn--placeholder"></button>
+    </div>
+    <div class="sk-sheet__body">
+      <div class="sk-share">
+        <div class="sk-share__link"><span class="sk-share__url">pay.gohighlevel.com/i/inv-1042</span><button class="sk-btn sk-btn--secondary sk-btn--sm" data-toast="Link copied" style="border-radius:1000px"><i data-icon="copy-01"></i>Copy</button></div>
+        <div class="sk-share__channels"><span class="sk-share__label">Send with</span>
+          <div class="sk-share__row">
+            <button class="sk-share__tile" aria-pressed="true"><span class="sk-ficon sk-ficon--md sk-ficon--circle"><i data-icon="message-chat-circle"></i></span>SMS</button>
+            <button class="sk-share__tile" aria-pressed="false"><span class="sk-ficon sk-ficon--md sk-ficon--circle"><i data-icon="mail-01"></i></span>Email</button>
+            <button class="sk-share__tile" aria-pressed="false"><span class="sk-ficon sk-ficon--md sk-ficon--circle"><i data-icon="phone"></i></span>WhatsApp</button>
+            <button class="sk-share__tile" data-native-share="#native-ios"><span class="sk-ficon sk-ficon--md sk-ficon--circle"><i data-icon="dots-horizontal"></i></span>More</button>
+          </div>
+        </div>
+        <label class="sk-field"><span class="sk-field__label">Message</span><span class="sk-input"><textarea rows="2">Hi Jordan, here’s your payment link for invoice #1042.</textarea></span><span class="sk-field__hint">Edit before sending. It goes from your business number.</span></label>
+      </div>
+    </div>
+    <div class="sk-sheet__footer"><button class="sk-btn sk-btn--block" data-toast="Payment link sent by SMS">Send by SMS</button></div>
+    <div class="sk-home-indicator"></div>
+  </div>
+  <div class="sk-native-share" id="native-ios">
+    <div class="sk-native-share__head"><span class="sk-native-share__thumb"><i data-icon="link-01" data-size="20"></i></span><div class="grow"><div style="font-weight:600">Invoice #1042 · $240.00</div><div style="color:#8a8a8e;font-size:13px">pay.gohighlevel.com</div></div><button data-native-close aria-label="Close" style="width:30px;height:30px;border-radius:15px;background:#e3e3e8;border:0">✕</button></div>
+    <div class="sk-native-share__apps"><span class="sk-native-share__app"><span>💬</span><span>Messages</span></span><span class="sk-native-share__app"><span>✉️</span><span>Mail</span></span><span class="sk-native-share__app"><span>📶</span><span>AirDrop</span></span><span class="sk-native-share__app"><span>#</span><span>Slack</span></span></div>
+    <div class="sk-native-share__actions"><div>Copy <span>⧉</span></div><div>Add to Reading List <span>∞</span></div></div>
+  </div>
+</div>
+
+<script src="skyline.js"></script>
+</body>
+</html>
