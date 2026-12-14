@@ -72,10 +72,10 @@ input {
   top: 0;
   z-index: 40;
   height: var(--base-top);
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  column-gap: 24px;
   padding: 0 20px;
   background: var(--base-top-bg);
   color: var(--base-top-fg);
@@ -86,6 +86,7 @@ input {
   align-items: center;
   gap: 16px;
   min-width: 0;
+  justify-self: start;
 }
 
 .base-top__menu {
@@ -169,8 +170,9 @@ input {
   display: flex;
   align-items: center;
   gap: 28px;
-  flex: 1;
-  justify-content: flex-end;
+  flex: none;
+  justify-content: center;
+  justify-self: center;
   min-width: 0;
 }
 
@@ -213,6 +215,7 @@ input {
   cursor: pointer;
   padding: 8px 4px;
   flex: none;
+  justify-self: end;
 }
 
 .base-search {
@@ -362,6 +365,8 @@ input {
 
 .base-main__inner {
   max-width: var(--base-max);
+  width: 100%;
+  margin: 0 auto;
 }
 
 .base-scrim {
@@ -947,16 +952,17 @@ a.docs-card:hover {
 }
 
 .catalog-card__preview--cover {
-  padding: 20px 16px 12px;
+  padding: 24px;
   align-items: center;
   justify-content: center;
 }
 
 .foundation-cover {
-  width: min(88%, 240px);
+  width: min(92%, 220px);
   height: auto;
   display: block;
   flex: none;
+  margin: 0 auto;
 }
 
 .catalog-phone {
@@ -972,6 +978,7 @@ a.docs-card:hover {
   font-size: 15px;
   font-weight: 600;
   padding: 0 4px;
+  text-align: center;
 }
 
 /* ——— Example gallery ——— */
@@ -1062,6 +1069,10 @@ a.docs-card:hover {
 }
 
 @media (max-width: 960px) {
+  .base-top {
+    display: flex;
+    justify-content: space-between;
+  }
   .base-top__menu {
     display: inline-flex;
   }
