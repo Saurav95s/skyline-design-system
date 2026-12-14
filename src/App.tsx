@@ -12,7 +12,7 @@ import { PrinciplesPage } from './pages/PrinciplesPage'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/skyline-design-system">
       <Routes>
         <Route element={<DocLayout />}>
           <Route index element={<HomePage />} />
