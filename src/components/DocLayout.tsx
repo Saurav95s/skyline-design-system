@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
@@ -25,8 +25,6 @@ export function DocLayout() {
   const [theme, setTheme] = useState(readStoredTheme)
   const [navOpen, setNavOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const [searchOpen, setSearchOpen] = useState(false)
-  const searchRef = useRef<HTMLInputElement>(null)
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -42,10 +40,6 @@ export function DocLayout() {
     setNavOpen(false)
   }, [pathname])
 
-  useEffect(() => {
-    if (searchOpen) searchRef.current?.focus()
-  }, [searchOpen])
-
   const isCover = pathname === '/'
 
   return (
@@ -54,25 +48,9 @@ export function DocLayout() {
         theme={theme}
         onTheme={setTheme}
         onMenu={() => setNavOpen((v) => !v)}
-        onSearch={() => setSearchOpen(true)}
+        query={query}
+        onQuery={setQuery}
       />
-
-      {searchOpen && (
-        <div className="base-search" role="dialog" aria-label="Search">
-          <div className="base-search__panel">
-            <input
-              ref={searchRef}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter sidebar…"
-              aria-label="Filter navigation"
-            />
-            <button type="button" onClick={() => { setSearchOpen(false); setQuery('') }}>
-              Close
-            </button>
-          </div>
-        </div>
-      )}
 
       <div className="base-body">
         <Sidebar query={query} />
