@@ -436,7 +436,6 @@ input {
   background: color-mix(in srgb, var(--docs-accent) 10%, var(--surface-default));
   color: var(--content-default);
   font-weight: 600;
-  box-shadow: inset 3px 0 0 var(--docs-accent);
 }
 
 .base-main {
