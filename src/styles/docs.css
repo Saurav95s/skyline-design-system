@@ -19,9 +19,7 @@
   --base-font: 'Instrument Sans', 'Segoe UI', sans-serif;
   --base-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --base-top-h: 108px;
-  --base-top-float: 14px;
-  --base-top-radius: 22px;
-  --base-top: calc(var(--base-top-h) + var(--base-top-float) + 10px);
+  --base-top: var(--base-top-h);
   --base-side-w: 272px;
   --base-max: 920px;
   --docs-font: var(--base-font);
@@ -80,16 +78,16 @@ input {
   font: inherit;
 }
 
-/* ——— Top bar (two-row floating chrome, fixed) ——— */
+/* ——— Top bar (two-row, full-bleed fixed) ——— */
 .base-app {
   padding-top: var(--base-top);
 }
 
 .base-top {
   position: fixed;
-  top: var(--base-top-float);
-  left: 18px;
-  right: 18px;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 40;
   min-height: var(--base-top-h);
   display: flex;
@@ -98,12 +96,11 @@ input {
   padding: 0;
   background: var(--base-top-bg);
   color: var(--base-top-fg);
-  border: 1px solid color-mix(in srgb, var(--base-line) 80%, transparent);
-  border-radius: var(--base-top-radius);
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--base-line) 85%, transparent);
+  border-radius: 0;
   backdrop-filter: blur(16px) saturate(1.2);
-  box-shadow:
-    0 1px 0 color-mix(in srgb, #fff 70%, transparent) inset,
-    0 12px 36px color-mix(in srgb, #0e0f11 10%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, #0e0f11 6%, transparent);
   overflow: visible;
 }
 
@@ -1168,9 +1165,9 @@ a.docs-card:hover {
     --base-top-h: 64px;
   }
   .base-top {
-    left: 12px;
-    right: 12px;
-    border-radius: 18px;
+    left: 0;
+    right: 0;
+    border-radius: 0;
   }
   .base-top__menu {
     display: inline-flex;
