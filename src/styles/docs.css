@@ -80,15 +80,21 @@ input {
   font: inherit;
 }
 
-/* ——— Top bar (two-row floating chrome) ——— */
+/* ——— Top bar (two-row floating chrome, fixed) ——— */
+.base-app {
+  padding-top: var(--base-top);
+}
+
 .base-top {
-  position: sticky;
+  position: fixed;
   top: var(--base-top-float);
+  left: 18px;
+  right: 18px;
   z-index: 40;
   min-height: var(--base-top-h);
   display: flex;
   flex-direction: column;
-  margin: var(--base-top-float) 18px 0;
+  margin: 0;
   padding: 0;
   background: var(--base-top-bg);
   color: var(--base-top-fg);
@@ -1162,7 +1168,8 @@ a.docs-card:hover {
     --base-top-h: 64px;
   }
   .base-top {
-    margin-inline: 12px;
+    left: 12px;
+    right: 12px;
     border-radius: 18px;
   }
   .base-top__menu {
